@@ -11,7 +11,9 @@ function renderAt(path) {
 test("shows the navbar and home page at /", () => {
   renderAt("/");
   expect(screen.getByRole("navigation", { name: /main/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Home" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { level: 1, name: /freshly baked/i })
+  ).toBeInTheDocument();
 });
 
 test("navigates to the shop when the Shop link is clicked", async () => {
