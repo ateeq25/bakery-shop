@@ -1,0 +1,60 @@
+.header {
+  margin-bottom: var(--space-3);
+}
+
+.header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.header p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.count {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.empty {
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.empty h2 {
+  margin: 0 0 0.5rem;
+}
+
+.empty p {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
+
+.clear {
+  padding: 0.7rem 1.6rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+}
