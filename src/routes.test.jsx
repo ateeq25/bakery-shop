@@ -2,10 +2,16 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { routes } from "./routes";
+import { CartProvider } from "./context/CartContext";
 
 function renderAt(path) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
-  render(<RouterProvider router={router} />);
+
+  render(
+    <CartProvider>
+      <RouterProvider router={router} />
+    </CartProvider>,
+  );
 }
 
 test("shows the navbar and home page at /", () => {
@@ -41,10 +47,13 @@ test("keeps the navbar visible on other pages", () => {
   ).toBeInTheDocument();
 });
 
-test("reads the product id from the URL", () => {
-  renderAt("/shop/chocolate-cake");
+test("reads the product from the URL", () => {
+  renderAt("/shop/chocolate-fudge-cake");
+
   expect(
-    screen.getByRole("heading", { name: /chocolate-cake/i }),
+    screen.getByRole("heading", {
+      name: /chocolate fudge cake/i,
+    }),
   ).toBeInTheDocument();
 });
 
