@@ -1,10 +1,17 @@
-export const categories = [
+import { categoryImages, productImages } from "./images";
+
+const categoryList = [
   { id: "cakes", label: "Cakes", emoji: "🎂" },
   { id: "cupcakes", label: "Cupcakes", emoji: "🧁" },
   { id: "cookies", label: "Cookies", emoji: "🍪" },
   { id: "pastries", label: "Pastries", emoji: "🥐" },
   { id: "other", label: "Other bakes", emoji: "🍞" },
 ];
+
+export const categories = categoryList.map((category) => ({
+  ...category,
+  image: categoryImages[category.id],
+}));
 
 // Option groups shared by several products are defined once and reused.
 const cakeSize = {
@@ -36,7 +43,7 @@ const cookieBox = {
   ],
 };
 
-export const products = [
+const productList = [
   {
     id: "chocolate-fudge-cake",
     name: "Chocolate fudge cake",
@@ -64,7 +71,7 @@ export const products = [
     category: "cakes",
     price: 22000,
     emoji: "🎂",
-    featured: false,
+    featured: true,
     description: "A light vanilla sponge, decorated for your celebration.",
     options: [
       cakeSize,
@@ -95,7 +102,7 @@ export const products = [
     category: "cupcakes",
     price: 6000,
     emoji: "🧁",
-    featured: false,
+    featured: true,
     description: "Deep chocolate cupcakes with chocolate ganache.",
     options: [cupcakeBox],
   },
@@ -105,7 +112,7 @@ export const products = [
     category: "cookies",
     price: 4000,
     emoji: "🍪",
-    featured: false,
+    featured: true,
     description: "Crisp edges, soft centres and plenty of chocolate chips.",
     options: [cookieBox],
   },
@@ -115,7 +122,7 @@ export const products = [
     category: "cookies",
     price: 4000,
     emoji: "🍪",
-    featured: false,
+    featured: true,
     description: "Chewy oatmeal cookies with plump raisins and cinnamon.",
     options: [cookieBox],
   },
@@ -134,7 +141,7 @@ export const products = [
     category: "pastries",
     price: 1200,
     emoji: "🥐",
-    featured: false,
+    featured: true,
     description: "Buttery, flaky layers, baked fresh every morning.",
   },
   {
@@ -143,7 +150,7 @@ export const products = [
     category: "other",
     price: 4500,
     emoji: "🍌",
-    featured: false,
+    featured: true,
     description: "Moist banana loaf with a hint of nutmeg.",
   },
   {
@@ -165,3 +172,8 @@ export const products = [
     description: "Crunchy, lightly sweet bites in a resealable bag.",
   },
 ];
+
+export const products = productList.map((product) => ({
+  ...product,
+  image: productImages[product.id],
+}));

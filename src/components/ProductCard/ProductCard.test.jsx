@@ -45,3 +45,15 @@ test("does not show 'From' for products without options", () => {
   renderCard(simpleProduct);
   expect(screen.queryByText(/from/i)).not.toBeInTheDocument();
 });
+
+test("renders the product photo when it has an image id", () => {
+  const { container } = render(
+    <MemoryRouter>
+      <ProductCard product={{ ...simpleProduct, image: "photo-123-abc" }} />
+    </MemoryRouter>
+  );
+  expect(container.querySelector("img")).toHaveAttribute(
+    "src",
+    expect.stringContaining("photo-123-abc")
+  );
+});

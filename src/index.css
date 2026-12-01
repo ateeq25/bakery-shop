@@ -1,21 +1,43 @@
 :root {
-  --color-bg: #fff8f0;
+  /* Updated colours */
+  --color-bg: #fbf4ea;
   --color-surface: #ffffff;
-  --color-primary: #c2693a;
-  --color-primary-dark: #9c4f27;
-  --color-text: #3b2a20;
-  --color-muted: #7a6a5f;
+  --color-primary: #7a3320;
+  --color-primary-dark: #5a2314;
+  --color-text: #2e1e16;
+  --color-muted: #6f5f54;
   --color-border: #ecd9c6;
   --color-error: #b3261e;
   --color-success: #2e7d32;
+
+  /* New colours */
+  --color-peach: #f6e3d3;
+  --color-blush: #e9c4b5;
+  --color-rose: #f3d3d0;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
 
+  /* Shapes and depth */
   --radius: 8px;
-  --max-width: 1100px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-soft: 0 5px 10px rgba(90, 35, 20, 0.12);
+
+  --max-width: 1200px;
+
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
 }
 
 *,
@@ -30,4 +52,16 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   line-height: 1.5;
+}
+
+.container {
+  width: calc(100% - 3rem);
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 2rem);
+  }
 }

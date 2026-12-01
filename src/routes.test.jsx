@@ -49,3 +49,8 @@ test("shows the cart item count in the navbar", () => {
   renderAt("/");
   expect(screen.getByLabelText(/0 items in cart/i)).toBeInTheDocument();
 });
+
+test("shows the shared footer on every page", () => {
+  renderAt("/cart");
+  expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+});

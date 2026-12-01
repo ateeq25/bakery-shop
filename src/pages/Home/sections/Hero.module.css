@@ -1,0 +1,153 @@
+.hero {
+  width: 100%;
+  padding-block: 5rem;
+  margin-bottom: 4rem;
+  background-color: rgb(34, 10, 10);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(2.4rem, 6vw, 3.75rem);
+  line-height: 1.05;
+  color: white;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-peach);
+}
+
+.lead {
+  max-width: 30rem;
+  margin: 0 0 var(--space-3);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-peach);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.85rem 1.9rem;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+
+.cta:hover {
+  background: var(--color-primary-dark);
+}
+
+.textLink {
+  color: var(--color-peach);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.textLink:hover {
+  color: var(--color-blush);
+}
+
+/* Hero visual */
+
+.heroVisual {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 440px;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+/* Responsive layout */
+
+@media (max-width: 799px) {
+  .hero {
+    padding-block: 3rem;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .heroVisual {
+    max-width: 100%;
+    height: 320px;
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+}
+
+.heroContent {
+  animation: fadeUp 0.7s ease both;
+}
+
+.heroContent p {
+  animation: fadeUp 0.7s ease 0.15s both;
+}
+
+.heroContent .cta {
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+
+.heroVisual {
+  animation: fadeScale 0.9s ease 0.2s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroContent,
+  .heroContent p,
+  .heroContent .cta,
+  .heroVisual {
+    animation: none;
+  }
+}

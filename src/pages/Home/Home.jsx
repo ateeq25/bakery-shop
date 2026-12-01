@@ -1,47 +1,40 @@
-import { Link } from "react-router-dom";
-import { categories, products } from "../../data/products";
-import ProductGrid from "../../components/ProductGrid/ProductGrid";
-import styles from "./Home.module.css";
-
-const featuredProducts = products.filter((product) => product.featured);
+import Hero from "./sections/Hero";
+import Categories from "./sections/Categories";
+import FeaturedProducts from "./sections/FeaturedProducts";
+import CustomOrders from "./sections/CustomOrders";
+import About from "./sections/About";
+import HowItWorks from "./sections/HowItWorks";
+import Testimonials from "./sections/Testimonials";
+import Reveal from "../../components/Reveal/Reveal";
 
 export default function Home() {
   return (
     <>
-      <section className={styles.hero}>
-        <h1>Freshly baked, made with love</h1>
-        <p>
-          From celebration cakes to everyday favourites, everything at Sweet
-          Crumbs is baked to order with quality ingredients.
-        </p>
-        <Link to="/shop" className={styles.cta}>
-          Shop now
-        </Link>
-      </section>
+      <Hero />
 
-      <section className={styles.section} aria-labelledby="categories-heading">
-        <h2 id="categories-heading">Browse by category</h2>
-        <ul className={styles.categories}>
-          {categories.map((category) => (
-            <li key={category.id}>
-              <Link
-                to={`/shop?category=${category.id}`}
-                className={styles.categoryLink}
-              >
-                <span className={styles.categoryEmoji} aria-hidden="true">
-                  {category.emoji}
-                </span>
-                {category.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Reveal>
+        <Categories />
+      </Reveal>
 
-      <section className={styles.section} aria-labelledby="featured-heading">
-        <h2 id="featured-heading">Featured treats</h2>
-        <ProductGrid products={featuredProducts} />
-      </section>
+      <Reveal>
+        <FeaturedProducts />
+      </Reveal>
+
+      <Reveal>
+        <CustomOrders />
+      </Reveal>
+
+      <Reveal>
+        <About />
+      </Reveal>
+
+      <Reveal>
+        <HowItWorks />
+      </Reveal>
+
+      <Reveal>
+        <Testimonials />
+      </Reveal>
     </>
   );
 }

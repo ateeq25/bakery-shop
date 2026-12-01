@@ -1,0 +1,126 @@
+.section {
+  padding-block: 4rem;
+}
+
+.header {
+  max-width: 36rem;
+  margin: 0 auto var(--space-4);
+  text-align: center;
+}
+
+.header h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.header p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.header .notice {
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* Horizontal scrolling track */
+.list {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 1.25rem;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-border);
+}
+
+/* Individual cards */
+.item {
+  flex: 0 0 85%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 230px;
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.stars {
+  margin-bottom: var(--space-1);
+  letter-spacing: 0.15em;
+  color: #d98a2b;
+}
+
+.quote {
+  flex: 1;
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-rose);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.name {
+  display: block;
+  font-weight: 600;
+}
+
+.detail {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  .item {
+    flex-basis: 45%;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1000px) {
+  .item {
+    flex-basis: 31%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .list {
+    scroll-behavior: auto;
+  }
+}

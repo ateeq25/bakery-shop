@@ -1,0 +1,123 @@
+.footer {
+  margin-top: var(--space-4);
+  background: rgb(34, 10, 10);
+  color: #e9dccf;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4) var(--space-3);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2) var(--space-3);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.tagline {
+  max-width: 22rem;
+  margin: var(--space-1) 0 var(--space-2);
+  color: #c9b8a8;
+}
+
+.social {
+  display: flex;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.socialLink {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  color: #ffffff;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  background: var(--color-rose);
+  border-color: var(--color-rose);
+  color: var(--color-primary-dark);
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.list {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list a,
+.contact a {
+  color: #e9dccf;
+  text-decoration: none;
+}
+
+.list a:hover,
+.contact a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.contact {
+  display: grid;
+  gap: 0.6rem;
+  font-style: normal;
+  color: #c9b8a8;
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bottomInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem var(--space-3);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-2);
+  font-size: 0.85rem;
+  color: #b5a595;
+}
+
+.bottomInner p {
+  margin: 0;
+}
+
+.bottomInner a {
+  color: inherit;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .inner {
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+  }
+}

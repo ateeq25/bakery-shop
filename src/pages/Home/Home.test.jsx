@@ -1,55 +1,134 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { describe, test, expect } from "vitest";
+
 import Home from "./Home";
 import { categories, products } from "../../data/products";
 
 function renderHome() {
-  render(
+  return render(
     <MemoryRouter>
       <Home />
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 }
 
-test("shows the bakery introduction", () => {
-  renderHome();
-  expect(
-    screen.getByRole("heading", { level: 1, name: /freshly baked/i })
-  ).toBeInTheDocument();
-});
+describe("Home page", () => {
+  test("renders all four homepage sections", () => {
+    renderHome();
 
-test("has a call-to-action link to the shop", () => {
-  renderHome();
-  expect(screen.getByRole("link", { name: "Shop now" })).toHaveAttribute(
-    "href",
-    "/shop"
-  );
-});
-
-test("shows a link for every category", () => {
-  renderHome();
-  categories.forEach((category) => {
-    expect(screen.getByRole("link", { name: category.label })).toHaveAttribute(
-      "href",
-      `/shop?category=${category.id}`
-    );
-  });
-});
-
-test("shows featured products and hides the rest", () => {
-  renderHome();
-
-  const featured = products.filter((product) => product.featured);
-  const others = products.filter((product) => !product.featured);
-
-  featured.forEach((product) => {
     expect(
-      screen.getByRole("heading", { name: product.name })
+      screen.getByRole("heading", {
+        name: /freshly baked, made with love/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("heading", {
+        name: /browse by category/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("heading", {
+        name: /featured treats/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("heading", {
+        name: /cakes for every celebration/i,
+      }),
     ).toBeInTheDocument();
   });
-  others.forEach((product) => {
+
+  test("renders the hero content and navigation links", () => {
+    renderHome();
+
+    expect(screen.getByText(/handcrafted bakery/i)).toBeInTheDocument();
+
     expect(
-      screen.queryByRole("heading", { name: product.name })
-    ).not.toBeInTheDocument();
+      screen.getByText(/everything at sweet crumbs is baked to order/i),
+    ).toBeInTheDocument();
+
+    expect(screen.getByRole("link", { name: /shop now/i })).toHaveAttribute(
+      "href",
+      "/shop",
+    );
+
+    expect(
+      screen.getByRole("link", { name: /browse categories/i }),
+    ).toHaveAttribute("href", "#categories");
+  });
+
+  test("renders the bakery perks", () => {
+    renderHome();
+
+    expect(screen.getByText("Baked to order")).toBeInTheDocument();
+    expect(screen.getByText("Quality ingredients")).toBeInTheDocument();
+    expect(screen.getByText("Delivered to your door")).toBeInTheDocument();
+  });
+
+  test("renders every category from the product data", () => {
+    renderHome();
+
+    const categoriesSection = screen.getByRole("region", {
+      name: /browse by category/i,
+    });
+
+    categories.forEach((category) => {
+      const categoryLink = within(categoriesSection).getByRole("link", {
+        name: new RegExp(`^${category.label}$`, "i"),
+      });
+
+      expect(categoryLink).toHaveAttribute(
+        "href",
+        `/shop?category=${category.id}`,
+      );
+    });
+  });
+
+  test("renders featured products and excludes non-featured products", () => {
+    renderHome();
+
+    const featuredProducts = products.filter((product) => product.featured);
+
+    featuredProducts.forEach((product) => {
+      expect(screen.getByText(product.name)).toBeInTheDocument();
+    });
+
+    const nonFeaturedProducts = products.filter((product) => !product.featured);
+
+    nonFeaturedProducts.forEach((product) => {
+      expect(screen.queryByText(product.name)).not.toBeInTheDocument();
+    });
+  });
+
+  test("provides a link to view all products", () => {
+    renderHome();
+
+    expect(
+      screen.getByRole("link", { name: /view all products/i }),
+    ).toHaveAttribute("href", "/shop");
+  });
+
+  test("renders the custom orders content and link", () => {
+    renderHome();
+
+    expect(
+      screen.getByText(/birthdays, weddings or just because/i),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", {
+        name: /order a celebration cake/i,
+      }),
+    ).toHaveAttribute("href", "/shop?category=cakes");
+  });
+
+  test("renders the categories section with its expected anchor ID", () => {
+    renderHome();
+
+    expect(document.getElementById("categories")).toBeInTheDocument();
   });
 });

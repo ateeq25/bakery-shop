@@ -1,0 +1,19 @@
+/* The parent must be position: relative and have a size. */
+.image,
+.fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  background: linear-gradient(160deg, var(--color-peach), var(--color-blush));
+}
