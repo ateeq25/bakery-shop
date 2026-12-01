@@ -1,11 +1,12 @@
-
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import useCart from "../../hooks/useCart";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
-  // Placeholder. In Milestone 4 this will come from the cart context.
-  const cartCount = 0;
+  const { cart } = useCart();
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   const linkClass = ({ isActive }) =>
@@ -54,7 +55,7 @@ export default function Navbar() {
               Cart
               <span
                 className={styles.badge}
-                aria-label={`${cartCount} items in cart`}
+                aria-label={`${cartCount} ${cartCount === 1 ? "item" : "items"} in cart`}
               >
                 {cartCount}
               </span>
