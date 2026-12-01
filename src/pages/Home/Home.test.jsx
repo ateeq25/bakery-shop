@@ -1,3 +1,4 @@
+
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, test, expect } from "vitest";
@@ -14,12 +15,12 @@ function renderHome() {
 }
 
 describe("Home page", () => {
-  test("renders all four homepage sections", () => {
+  test("renders all homepage sections", () => {
     renderHome();
 
     expect(
       screen.getByRole("heading", {
-        name: /freshly baked, made with love/i,
+        name: /something sweet for every occasion/i,
       }),
     ).toBeInTheDocument();
 
@@ -37,7 +38,25 @@ describe("Home page", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: /cakes for every celebration/i,
+        name: /a little something special for your celebration/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("heading", {
+        name: /baked slowly, shared generously/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("heading", {
+        name: /how ordering works/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("heading", {
+        name: /loved by our customers/i,
       }),
     ).toBeInTheDocument();
   });
@@ -45,28 +64,41 @@ describe("Home page", () => {
   test("renders the hero content and navigation links", () => {
     renderHome();
 
-    expect(screen.getByText(/handcrafted bakery/i)).toBeInTheDocument();
-
     expect(
-      screen.getByText(/everything at sweet crumbs is baked to order/i),
+      screen.getByText(
+        /freshly baked cakes, pastries and treats, made with love/i,
+      ),
     ).toBeInTheDocument();
 
-    expect(screen.getByRole("link", { name: /shop now/i })).toHaveAttribute(
-      "href",
-      "/shop",
-    );
+    expect(
+      screen.getByRole("link", { name: /explore our treats/i }),
+    ).toHaveAttribute("href", "/shop");
 
     expect(
-      screen.getByRole("link", { name: /browse categories/i }),
-    ).toHaveAttribute("href", "#categories");
+      screen.getByRole("link", { name: /find your perfect cake/i }),
+    ).toHaveAttribute("href", "/shop?category=cakes");
   });
 
-  test("renders the bakery perks", () => {
+  test("renders the about section content and link", () => {
     renderHome();
 
-    expect(screen.getByText("Baked to order")).toBeInTheDocument();
-    expect(screen.getByText("Quality ingredients")).toBeInTheDocument();
-    expect(screen.getByText("Delivered to your door")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /baked slowly, shared generously/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(/life's sweetest moments deserve something special/i),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(/using quality ingredients and thoughtful attention/i),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", { name: /explore the shop/i }),
+    ).toHaveAttribute("href", "/shop");
   });
 
   test("renders every category from the product data", () => {
@@ -91,16 +123,26 @@ describe("Home page", () => {
   test("renders featured products and excludes non-featured products", () => {
     renderHome();
 
+    const featuredSection = screen.getByRole("region", {
+      name: /featured treats/i,
+    });
+
     const featuredProducts = products.filter((product) => product.featured);
 
     featuredProducts.forEach((product) => {
-      expect(screen.getByText(product.name)).toBeInTheDocument();
+      expect(
+        within(featuredSection).getByText(product.name),
+      ).toBeInTheDocument();
     });
 
-    const nonFeaturedProducts = products.filter((product) => !product.featured);
+    const nonFeaturedProducts = products.filter(
+      (product) => !product.featured,
+    );
 
     nonFeaturedProducts.forEach((product) => {
-      expect(screen.queryByText(product.name)).not.toBeInTheDocument();
+      expect(
+        within(featuredSection).queryByText(product.name),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -116,12 +158,18 @@ describe("Home page", () => {
     renderHome();
 
     expect(
-      screen.getByText(/birthdays, weddings or just because/i),
+      screen.getByRole("heading", {
+        name: /a little something special for your celebration/i,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(/from birthdays and weddings to thoughtful surprises/i),
     ).toBeInTheDocument();
 
     expect(
       screen.getByRole("link", {
-        name: /order a celebration cake/i,
+        name: /explore celebration cakes/i,
       }),
     ).toHaveAttribute("href", "/shop?category=cakes");
   });

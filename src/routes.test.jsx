@@ -12,7 +12,10 @@ test("shows the navbar and home page at /", () => {
   renderAt("/");
   expect(screen.getByRole("navigation", { name: /main/i })).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { level: 1, name: /freshly baked/i })
+    screen.getByRole("heading", {
+      level: 1,
+      name: /something sweet for every occasion/i,
+    }),
   ).toBeInTheDocument();
 });
 
@@ -22,26 +25,33 @@ test("navigates to the shop when the Shop link is clicked", async () => {
 
   await user.click(screen.getByRole("link", { name: "Shop" }));
 
-  expect(screen.getByRole("heading", { name: "Shop" })).toBeInTheDocument();
+  expect(
+  screen.getByRole("heading", {
+    level: 1,
+    name: "Our Bakes",
+  }),
+).toBeInTheDocument();
 });
 
 test("keeps the navbar visible on other pages", () => {
   renderAt("/cart");
   expect(screen.getByRole("navigation", { name: /main/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /your cart/i })).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: /your cart/i }),
+  ).toBeInTheDocument();
 });
 
 test("reads the product id from the URL", () => {
   renderAt("/shop/chocolate-cake");
   expect(
-    screen.getByRole("heading", { name: /chocolate-cake/i })
+    screen.getByRole("heading", { name: /chocolate-cake/i }),
   ).toBeInTheDocument();
 });
 
 test("shows a not-found page for unknown URLs", () => {
   renderAt("/nonsense");
   expect(
-    screen.getByRole("heading", { name: /page not found/i })
+    screen.getByRole("heading", { name: /page not found/i }),
   ).toBeInTheDocument();
 });
 
