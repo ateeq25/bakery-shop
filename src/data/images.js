@@ -2,7 +2,7 @@
 // To use your own photos later, change the values in this file only.
 
 export const siteImages = {
-  hero: "photo-1602351447937-745cb720612f",
+  hero: "photo-1601740982034-56bc80e986ee",
   aboutMain: "photo-1583338917451-face2751d8d5",
   aboutSmall: "photo-1758797957671-20943209f1f5",
   celebration: "photo-1764380746142-b35392fe7428",
