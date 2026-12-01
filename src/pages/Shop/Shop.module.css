@@ -1,15 +1,39 @@
+.shop {
+  width: 100%;
+}
+
+/* Page heading */
 .header {
-  margin-bottom: var(--space-3);
+  padding-block: 4rem;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .header h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  color: var(--color-text);
 }
 
 .header p {
+  max-width: 600px;
   margin: 0;
   color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Product browsing area */
+.browse {
+  padding-block: 3rem 5rem;
 }
 
 .toolbar {
@@ -17,17 +41,18 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
-  margin-bottom: var(--space-2);
+  margin-bottom: 1.5rem;
 }
 
 .count {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 1.5rem;
   font-size: 0.9rem;
   color: var(--color-muted);
 }
 
+/* Empty search state */
 .empty {
-  padding: var(--space-4) var(--space-2);
+  padding: 5rem 1.5rem;
   text-align: center;
   background: var(--color-surface);
   border: 1px dashed var(--color-border);
@@ -35,11 +60,12 @@
 }
 
 .empty h2 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
 }
 
 .empty p {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 1.5rem;
   color: var(--color-muted);
 }
 
@@ -52,9 +78,30 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .clear:hover {
   background: var(--color-primary);
   color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding-block: 3rem;
+  }
+
+  .browse {
+    padding-block: 2rem 3rem;
+  }
+
+  .empty {
+    padding-block: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clear {
+    transition: none;
+  }
 }

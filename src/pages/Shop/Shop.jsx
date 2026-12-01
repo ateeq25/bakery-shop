@@ -13,7 +13,9 @@ export default function Shop() {
 
   // The category comes from the URL. Ignore unknown values like ?category=nonsense.
   const categoryParam = searchParams.get("category");
-  const activeCategory = categories.some((category) => category.id === categoryParam)
+  const activeCategory = categories.some(
+    (category) => category.id === categoryParam
+  )
     ? categoryParam
     : "all";
 
@@ -33,36 +35,49 @@ export default function Shop() {
   }
 
   return (
-    <div>
+    <div className={styles.shop}>
       <header className={styles.header}>
-        <h1>Shop</h1>
-        <p>Cakes, cupcakes, cookies, pastries and more, all baked to order.</p>
+        <div className={`container ${styles.headerContent}`}>
+          <h1>Our Bakes</h1>
+          <p>
+            Cakes, cupcakes, cookies, pastries and more, all baked to order.
+          </p>
+        </div>
       </header>
 
-      <div className={styles.toolbar}>
-        <SearchBar value={query} onChange={setQuery} />
-        <CategoryFilter
-          categories={categories}
-          activeCategory={activeCategory}
-          onChange={handleCategoryChange}
-        />
-      </div>
+      <section className={styles.browse}>
+        <div className="container">
+          <div className={styles.toolbar}>
+            <SearchBar value={query} onChange={setQuery} />
 
-      <p role="status" className={styles.count}>
-        {`Showing ${visibleProducts.length} of ${products.length} bakes`}
-      </p>
+            <CategoryFilter
+              categories={categories}
+              activeCategory={activeCategory}
+              onChange={handleCategoryChange}
+            />
+          </div>
 
-      {visibleProducts.length > 0 ? (
-        <ProductGrid products={visibleProducts} />
-      ) : (
-        <div className={styles.empty}>
-          <h2>No bakes found</h2>
-          <p>Try a different search or category.</p>
-          <button type="button" onClick={clearFilters} className={styles.clear}>
-            Clear filters
-          </button>
+          <p role="status" className={styles.count}>
+            {`Showing ${visibleProducts.length} of ${products.length} bakes`}
+          </p>
+
+          {visibleProducts.length > 0 ? (
+            <ProductGrid products={visibleProducts} />
+          ) : (
+            <div className={styles.empty}>
+              <h2>No bakes found</h2>
+              <p>Try a different search or category.</p>
+              <button
+                type="button"
+                onClick={clearFilters}
+                className={styles.clear}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
         </div>
-      )}
+      </section>
     </div>
   );
 }

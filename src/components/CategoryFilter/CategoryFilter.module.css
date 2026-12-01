@@ -30,3 +30,14 @@
   border-color: var(--color-primary);
   color: #ffffff;
 }
+
+@media (max-width: 600px) {
+  .group {
+    gap: 0.4rem;
+  }
+
+  .chip {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.7rem;
+  }
+}

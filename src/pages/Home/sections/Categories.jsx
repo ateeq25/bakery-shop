@@ -34,9 +34,7 @@ export default function Categories() {
 
                 <span className={styles.overlay} aria-hidden="true" />
 
-                <span className={styles.categoryLabel}>
-                  {category.label}
-                </span>
+                <span className={styles.categoryLabel}>{category.label}</span>
               </Link>
             </li>
           ))}
