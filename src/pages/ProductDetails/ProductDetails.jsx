@@ -3,7 +3,8 @@ import { useParams } from "react-router-dom";
 import { products } from "../../data/products";
 import useCart from "../../hooks/useCart";
 import { formatPrice } from "../../utils/formatPrice";
-
+import Photo from "../../components/Photo/Photo";
+import styles from "./ProductDetails.module.css";
 
 export default function ProductDetails() {
   const { productId } = useParams();
@@ -77,69 +78,84 @@ export default function ProductDetails() {
   }
 
   return (
-    <section>
-      <div>
-        <div>
-          {product.image ? (
-            <img src={product.image} alt={product.name} />
-          ) : (
-            <span aria-hidden="true">{product.emoji}</span>
-          )}
+    <section className={styles.productDetails}>
+      <div className={`container ${styles.layout}`}>
+        <div className={styles.imageContainer}>
+          <Photo id={product.image} fallback={product.emoji} />
         </div>
 
-        <div>
-          <h1>{product.name}</h1>
-          <p>{product.description}</p>
-          <p>{formatPrice(unitPrice)}</p>
+        <div className={styles.info}>
+          <div className={styles.productIntro}>
+            <h1>{product.name}</h1>
+            <p>{product.description}</p>
+          </div>
+
+          <p className={styles.price}>{formatPrice(unitPrice)}</p>
 
           {(product.options || []).map((group) => (
-            <fieldset key={group.id}>
+            <fieldset key={group.id} className={styles.optionGroup}>
               <legend>{group.label}</legend>
 
-              {group.choices.map((choice) => {
-                const selected = selectedOptions.find(
-                  (option) => option.id === group.id,
-                );
+              <div className={styles.options}>
+                {group.choices.map((choice) => {
+                  const selected = selectedOptions.find(
+                    (option) => option.id === group.id,
+                  );
 
-                return (
-                  <label key={choice.id}>
-                    <input
-                      type="radio"
-                      name={group.id}
-                      value={choice.id}
-                      checked={selected?.choiceId === choice.id}
-                      onChange={() => handleOptionChange(group, choice)}
-                    />
-                    {choice.label}
-                    {choice.extra > 0 && (
-                      <span> (+{formatPrice(choice.extra)})</span>
-                    )}
-                  </label>
-                );
-              })}
+                  return (
+                    <label key={choice.id} className={styles.option}>
+                      <input
+                        type="radio"
+                        name={group.id}
+                        value={choice.id}
+                        checked={selected?.choiceId === choice.id}
+                        onChange={() => handleOptionChange(group, choice)}
+                      />
+
+                      <span className={styles.optionLabel}>{choice.label}</span>
+
+                      {choice.extra > 0 && (
+                        <span className={styles.optionPrice}>
+                          +{formatPrice(choice.extra)}
+                        </span>
+                      )}
+                    </label>
+                  );
+                })}
+              </div>
             </fieldset>
           ))}
 
-          <label htmlFor="quantity">Quantity</label>
-          <input
-            id="quantity"
-            type="number"
-            min="1"
-            value={quantity}
-            onChange={(event) => {
-              setQuantity(event.target.value);
-              setAdded(false);
-            }}
-            onBlur={() => {
-              setQuantity(String(Math.max(1, Number(quantity) || 1)));
-            }}
-          />
+          <div className={styles.quantityGroup}>
+            <label htmlFor="quantity">Quantity</label>
+            <input
+              id="quantity"
+              type="number"
+              min="1"
+              value={quantity}
+              onChange={(event) => {
+                setQuantity(event.target.value);
+                setAdded(false);
+              }}
+              onBlur={() => {
+                setQuantity(String(Math.max(1, Number(quantity) || 1)));
+              }}
+            />
+          </div>
 
-          <button type="button" onClick={handleAddToCart}>
+          <button
+            type="button"
+            className={styles.addToCart}
+            onClick={handleAddToCart}
+          >
             Add to cart
           </button>
 
-          {added && <p role="status">Added to cart successfully.</p>}
+          {added && (
+            <p className={styles.confirmation} role="status">
+              Added to cart successfully.
+            </p>
+          )}
         </div>
       </div>
     </section>

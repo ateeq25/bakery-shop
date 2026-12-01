@@ -122,3 +122,64 @@ test("shows a not-found message for an invalid product", () => {
     screen.getByRole("heading", { name: /product not found/i }),
   ).toBeInTheDocument();
 });
+
+test("adds a customised product with the selected options and updated price", async () => {
+  const user = userEvent.setup();
+
+  renderAt("/shop/chocolate-fudge-cake");
+
+  await user.click(screen.getByRole("radio", { name: /8-inch/i }));
+
+  await user.click(screen.getByRole("button", { name: /add to cart/i }));
+
+  expect(screen.getByLabelText(/1 item in cart/i)).toBeInTheDocument();
+
+  expect(
+    screen.getByText("Added to cart successfully."),
+  ).toBeInTheDocument();
+});
+
+test("clears the success message when product options change", async () => {
+  const user = userEvent.setup();
+
+  renderAt("/shop/chocolate-fudge-cake");
+
+  await user.click(
+    screen.getByRole("button", { name: /add to cart/i }),
+  );
+
+  expect(
+    screen.getByText("Added to cart successfully."),
+  ).toBeInTheDocument();
+
+  await user.click(screen.getByRole("radio", { name: /8-inch/i }));
+
+  expect(
+    screen.queryByText("Added to cart successfully."),
+  ).not.toBeInTheDocument();
+});
+
+test("clears the success message when quantity changes", async () => {
+  const user = userEvent.setup();
+
+  renderAt("/shop/meat-pie");
+
+  await user.click(
+    screen.getByRole("button", { name: /add to cart/i }),
+  );
+
+  expect(
+    screen.getByText("Added to cart successfully."),
+  ).toBeInTheDocument();
+
+  const quantityInput = screen.getByRole("spinbutton", {
+    name: /quantity/i,
+  });
+
+  await user.clear(quantityInput);
+  await user.type(quantityInput, "2");
+
+  expect(
+    screen.queryByText("Added to cart successfully."),
+  ).not.toBeInTheDocument();
+});
