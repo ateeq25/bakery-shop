@@ -8,6 +8,7 @@ import Payment from "./pages/Payment/Payment";
 import OrderConfirmation from "./pages/OrderConfirmation/OrderConfirmation";
 import NotFound from "./pages/NotFound/NotFound";
 
+
 export const routes = [
   {
     path: "/",
@@ -19,7 +20,7 @@ export const routes = [
       { path: "cart", element: <Cart /> },
       { path: "checkout", element: <Checkout /> },
       { path: "payment", element: <Payment /> },
-      { path: "confirmation", element: <OrderConfirmation /> },
+      { path: "order-confirmation", element: <OrderConfirmation /> },,
       { path: "*", element: <NotFound /> },
     ],
   },
