@@ -1,0 +1,232 @@
+
+.confirmation {
+  max-width: 760px;
+  padding-block: 4rem 5rem;
+}
+
+.successHeader {
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  color: var(--color-success);
+  font-size: 2rem;
+  font-weight: 700;
+  background: rgba(46, 125, 50, 0.1);
+  border-radius: 50%;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--color-success);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.successHeader h1 {
+  margin: 0 0 0.75rem;
+}
+
+.successHeader > p:last-child {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.orderCard {
+  padding: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.reference {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.reference span,
+.detailRow span,
+.summaryRow span {
+  color: var(--color-muted);
+}
+
+.reference strong {
+  overflow-wrap: anywhere;
+}
+
+.section {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.section h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+}
+
+.orderItems {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.orderItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.itemDetails {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.itemDetails > span,
+.options {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.options {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.itemPrice {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.summaryRow,
+.total,
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summaryRow {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.total {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.05rem;
+}
+
+.detailRow {
+  margin-top: 0.85rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+}
+
+.detailRow strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.fulfilmentType {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.fulfilmentDetails p,
+.note {
+  margin: 0.25rem 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.primaryLink {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--color-primary);
+  border-radius: var(--radius);
+  transition: background 0.2s ease;
+}
+
+.primaryLink:hover {
+  background: var(--color-primary-dark);
+}
+
+.emptyState {
+  padding-block: 4rem;
+  text-align: center;
+}
+
+.emptyState h1 {
+  margin-bottom: 0.75rem;
+}
+
+.emptyState p {
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+  color: var(--color-muted);
+}
+
+@media (max-width: 600px) {
+  .confirmation {
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  .orderCard {
+    padding: 1.25rem;
+  }
+
+  .reference,
+  .detailRow {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .detailRow strong {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryLink {
+    transition: none;
+  }
+}

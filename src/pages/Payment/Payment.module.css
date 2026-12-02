@@ -1,0 +1,287 @@
+
+.payment {
+  padding-block: 3rem 5rem;
+}
+
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.header p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 2rem;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section,
+.summary {
+  padding: 1.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.section h2,
+.summary h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.4rem;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.detailRow:last-child {
+  border-bottom: none;
+}
+
+.detailRow span {
+  color: var(--color-muted);
+}
+
+.detailRow strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.fulfilment {
+  margin: 0;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.address {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.address p {
+  margin: 0.25rem 0;
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.summary {
+  position: sticky;
+  top: 2rem;
+}
+
+.orderItems {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.orderItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.orderItem > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.orderItem small {
+  color: var(--color-muted);
+}
+
+.orderItem > span {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  font-size: 0.9rem;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.total strong {
+  font-size: 1.25rem;
+}
+
+.paymentProvider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block: 1rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.paymentProvider strong {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.payButton {
+  width: 100%;
+  padding: 1rem;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.payButton:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.payButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.processing {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.backLink {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--color-primary);
+}
+
+.emptyState {
+  max-width: 500px;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.emptyState h1 {
+  margin-bottom: 0.75rem;
+}
+
+.emptyState p {
+  margin-bottom: 1.5rem;
+  color: var(--color-muted);
+}
+
+.emptyState a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.error {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  color: var(--color-error);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: rgba(179, 38, 30, 0.08);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1.25rem;
+  }
+
+  .section,
+  .summary {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .payment {
+    padding-block: 2rem 3.5rem;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .section,
+  .summary {
+    padding: 1.1rem;
+    border-radius: var(--radius);
+  }
+
+  .section h2,
+  .summary h2 {
+    font-size: 1.25rem;
+  }
+
+  .detailRow {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .detailRow strong {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .payButton {
+    transition: none;
+  }
+}
